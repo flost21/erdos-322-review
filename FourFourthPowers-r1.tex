@@ -1,0 +1,719 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[inner=27mm,outer=27mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\definecolor{blue}{HTML}{154569}
+\definecolor{teal}{HTML}{066F74}
+\definecolor{slate}{HTML}{455D6B}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=blue,citecolor=teal,
+pdftitle={Four fourth powers and truncated contact (revision 1)},pdfauthor={Jinli, AI research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{slate}\small ADDITIVE NUMBER THEORY\enspace/\enspace VOJTA}
+\fancyhead[R]{\color{slate}\small DRAFT R1\enspace $\cdot$\enspace 15 DEC 2026}
+\fancyfoot[L]{\color{slate}\small Erd\H os 322\enspace$\cdot$\enspace Pointwise bounds for four fourth powers}
+\fancyfoot[R]{\color{blue}\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\setlist{leftmargin=*,nosep,topsep=4pt,itemsep=3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\rem}[2]{[#1]_{#2}}
+
+\newcommand{\soft}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\lean}[1]{\textcolor{teal}{\texttt{\small #1}}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\piece}[1]{\par\smallskip\noindent\textcolor{blue}{\textbf{#1}}\enspace}
+\newcommand{\topline}[3]{\noindent{\color{teal}\bfseries #1}\par
+\vspace{4mm}
+{\color{blue}\LARGE\bfseries #2\par}
+\vspace{2.5mm}
+{\large #3\par}
+\vspace{3.5mm}
+\noindent{\small\color{slate}Jinli\quad$\cdot$\quad AI-generated research notes\quad$\cdot$\quad 15 December 2026\par}
+\vspace{3mm}
+\hrule\vspace{3mm}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\bB}{\overline B}
+\newcommand{\bW}{\overline W}
+\newcommand{\bX}{\overline X}
+\newcommand{\bK}{\overline\kappa}
+\newcommand{\Fre}{\mathscr F}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\cN}{N^{(1)}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\oc}{0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\vf}{\href{https://github.com/openai/math/blob/\oc/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{[V]}}
+\newcommand{\strategy}{\textsc{Mechanism.}\enspace}
+\linespread{1.03}
+\begin{document}
+\topline{POINTWISE HYPOTHESIS $K$ \quad / \quad EXPONENT FOUR}
+{Four fourth powers and truncated contact}
+{A proposed deduction from the truncated Vojta inequality}
+
+\noindent Write $r_{4,4}(n)$ for the number of ordered positive
+integer solutions of $x_1^4+x_2^4+x_3^4+x_4^4=n$.
+
+\begin{theorem}\label{main}
+Using Theorem A of \vf\ for rational points, one has
+\[
+                 r_{4,4}(n) \ll_\varepsilon n^\varepsilon
+                 \qquad(\varepsilon>0).
+\]
+In fact the same conclusion holds for four summands of any fixed
+degree divisible by four.
+\end{theorem}
+
+\noindent This would answer the universal formulation of
+\href{https://www.erdosproblems.com/322}{Erd\H os 322} in the negative:
+for $k=4$ and any $c>0$, take $\varepsilon=c/2$ and only finitely
+many $n$ can have more than $n^c$ representations. We make no assertion
+of this kind with $k$ summands for $k>4$. The cubic case goes in the
+opposite direction by Mahler's identity.
+
+\piece{Why a local test appears.}
+Points representing the same integer meet the Fermat boundary only
+over the primes dividing that integer. On a high fiber power this is
+still \emph{one} set of primes. Blowing up a diagonal turns one extra
+common congruence into height with a coefficient growing linearly in
+the number of factors. The problem with using this directly is the
+unknown exceptional set. We allow it to force the points onto a
+\emph{moving} surface or curve. A local obstruction over $\Q_2(i)$
+then keeps the log canonical class nonnegative even on these loci.
+
+\piece{Scope of the claim.}
+This is a mathematical argument, not a Lean proof or an official
+benchmark result. We explicitly use the recent preprint \vf,
+not just weak Bombieri--Lang. Its assertion and the deductions here
+should be checked separately. The proof does not use the effective
+constants, or assume that the exceptional sets in \vf\ are small in
+degree.
+
+\pg{A uniform statement for a moving set of primes}
+Let $F\in\Z[X_0,\ldots,X_3]$ be homogeneous of degree $e\ge4$, and
+$H=V(F)\subset\PP^3$ smooth over $\Q$. For a finite set $\Sigma$ of
+rational primes set $\wt(\Sigma)=\sum_{p\in\Sigma}\log p$. Use the
+logarithmic projective height $h$. Put
+\[
+\begin{split}
+ R_F(L,\Sigma)=\{x\in(\PP^3\setminus H)(\Q):\ &h(x)\le L,\\
+ &p\mid F(\mathbf x)\Longrightarrow p\in\Sigma\},
+\end{split}
+\]
+where $\mathbf x$ is any primitive integral lift, and $p$ ranges over
+positive primes. There is no restriction on the exponents of these primes.
+
+\begin{theorem}\label{uniform}
+Suppose that for some prime $\ell$ and some quadratic field extension
+$K/\Q_\ell$ we have $H(K)=\varnothing$. Under the rational-point
+inequality in Section~\ref{sec:input}, for every $\delta>0$ and all sufficiently
+large real $L$,
+\[
+              \max_{\wt(\Sigma)\le L}\#R_F(L,\Sigma)
+                         < \exp(\delta L).
+\]
+\end{theorem}
+
+\piece{The local calculation.}
+Take $F=\sum_{j=0}^3 X_j^e$, $4\mid e$. Work over $K=\Q_2(i)$ with
+uniformizer $\pi=1+i$, residue field $\FF_2$, and $\pi^2=2i$.
+A unit is $1+\pi a$ for an integer $a$ of $K$. Modulo $\pi^5$,
+\[
+ (1+\pi a)^4\equiv 1+\pi^4(a^4-3ia^2)\equiv1 ,
+\]
+since $a^4=a^2$ in the residue field. A nonunit has fourth power
+divisible by $\pi^4$. Scale a hypothetical point to integral coordinates,
+at least one a unit. Reduction modulo $\pi^4$ shows the number of units
+is a positive multiple of four, hence four. But then the sum is $4$
+modulo $\pi^5$, not zero. Smoothness in characteristic zero is immediate.
+
+\piece{Deduction of Theorem~\ref{main}.}
+For a solution let $g$ be the common gcd of the coordinates.
+The primitive lift has $F(\mathbf x)=n/g^e$, and
+$h(x)\le e^{-1}\log n$. Use $L=\log n$ and the prime divisors of $n$.
+A positive ray contains at most one solution for given $n$ by homogeneity.
+Thus there is no divisor-function loss in this reduction.
+
+\pg{The precise height input}\label{sec:input}
+All varieties, choices of equations and height inequalities in the
+arithmetic part are over $\Q$. For a smooth projective integral variety
+$V$, a reduced geometric normal-crossings divisor $D$, and a big line
+bundle $A$, we use the following assertion for every rational $\eta>0$:
+\begin{equation}\label{V}
+   h_{K_V+D}(P)\le
+      \cN(D,P)+\eta h_A(P)+O(1)\qquad(P\in V(\Q)\setminus Z).
+\end{equation}
+Here $Z\subsetneq V$ is a fixed closed set containing $D$, allowed to
+depend on all this data. In \vf, Theorem A, take ground field $\Q$
+and degree bound one. The discriminant term then vanishes. The
+bigness hypothesis is on $A$ alone; $K_V+D$ need not be big.
+Fix a proper model outside a finite set $S_0$ of primes, writing
+$\overline D$ for the closure of $D$ there. Then
+\[
+    \cN(D,P)=\sum_{\substack{p\notin S_0\\ P\bmod p\,\in\overline D}}\log p .
+\]
+Indeed, the \href{https://github.com/openai/math/blob/\oc/lean/OAI/NumberTheory/Vojta/Statements.lean}{upstream definitions of \texttt{Hit} and \texttt{count}}
+test membership in the closure of the \emph{whole support} once per
+prime. A crossing of several components thus costs just $\log p$,
+regardless of their multiplicities. Enlarging the fixed $S_0$ changes
+the count by $O(1)$ uniformly in $P$.
+
+\piece{Height facts used below.}
+We use the usual Weil height machine [H]. All constants in an $O(1)$
+may depend on the fixed varieties, maps, models and number of factors,
+but never on the points being counted.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=4pt]
+\item An effective Cartier divisor $G$ has height bounded below off
+its support. More precisely, outside a fixed finite set, a point reducing
+into $G$ modulo $p$ has $h_G(P)\ge\log p-O(1)$. Use model local heights:
+the nonarchimedean orders are nonnegative integers, at least one at a
+contact. The remaining local functions are bounded below off $G$ by
+compactness and effectivity.
+\item For a fixed rational map of projective models,
+$h(f(P))\le C(1+h(P))$ on a dense open. This follows by homogeneous
+equations and applies also to inverses on birational charts.
+\item A fixed proper closed subset of a projective parameter space
+can be covered for the purpose of counting bad primes by a single
+hypersurface section not vanishing identically on the space.
+At rational parameters outside that section the sum of $\log p$ at its
+contacts is $O(1+h)$ by evaluating a fixed homogeneous polynomial on
+primitive coordinates.
+\end{enumerate}
+
+\noindent We never apply \eqref{V} to a varying variety one point at a
+time. It will be applied once to a \emph{fixed} compactified family.
+
+\pg{A minimal family of putative counterexamples}
+Assume Theorem~\ref{uniform} fails. Consider the following data, passing
+to subsequences freely:
+\begin{enumerate}[itemsep=4pt]
+\item $L_j\to\infty$, $\wt(\Sigma_j)\le L_j$ and
+$T_j\subset R_F(L_j,\Sigma_j)$ with $\#T_j\ge\exp(\delta L_j)$ for
+some fixed $\delta>0$. The exponent may decrease when changing data,
+but must stay positive.
+\item A projective parameter variety $\bB$ and rational $b_j\in\bB$
+with $h(b_j)=O(L_j)$, eventually avoiding \emph{each fixed} proper
+closed subset over $\Q$. We call such a sequence generic.
+\item A closed family $Y\subset \bB\times\PP^3$, dominating $\bB$,
+with $T_j\subset Y_{b_j}$. Its generic fiber dimension is denoted by $d$.
+\end{enumerate}
+The constant family $\PP^3$ over a point is admissible. Choose data
+with $d$ as small as possible. Then $1\le d\le3$: a projective family
+of generic dimension zero has bounded fiber lengths over some open.
+
+\piece{Conventions on subsequences.}
+Any new sequence of rational parameters can be made generic on a closed
+subvariety: choose a closed subset of smallest dimension containing
+infinitely many terms, keep those terms and take a component over $\Q$.
+It is geometrically integral after reduction, since dense rational points
+meet the smooth locus. Changing to a smooth projective birational model
+costs $O(L_j)$ by Section~2. Closures and restrictions over nonempty
+opens of a generic base do not change the argument.
+
+\begin{lemma}\label{small}
+For every fixed closed subfamily of generic fiber dimension less than $d$
+(or not dominating the base), its intersection with $T_j$ has size
+$\exp(o(L_j))$ at most. The same holds when the parameter has been
+enlarged by finitely many rational points of height $O(L_j)$ and made
+generic on a new base, provided the dimension drop holds on that base.
+\end{lemma}
+\begin{proof}
+Otherwise a positive exponent survives on a subsequence. Taking the
+closure of the subfamily and restricting to a dominant component
+containing a positive fraction on a further subsequence contradicts
+minimality. A non-dominant closed family is eventually absent.
+\end{proof}
+
+\pg{Making the generic fiber geometrically integral}
+Take a dominant irreducible component of $Y$ over $\Q$ carrying a
+positive fraction of the points on a subsequence; lower-dimensional
+components are negligible by Lemma~\ref{small}. We may assume $Y$ is
+integral. There is a dense open on which the map is smooth by generic
+smoothness and characteristic zero. The discarded locus meets $T_j$ in
+at most subexponentially many points. Thus there are smooth rational
+points on $Y$, so $Y$ too is geometrically integral.
+
+Let $k=\Q(\bB)$, and let $k'$ be its relative algebraic closure in
+$\Q(Y)$. This is a finite separable extension. Take the normalization
+of the base in $k'$ and, if needed, a smooth projective model $\bB'$.
+There is a rational lift $Y\dashrightarrow\bB'$ over $\bB$.
+On a smaller base open the new map of bases is finite, and on a dense
+open in $Y$ the lift is regular. Again discarded points have
+subexponential cardinality.
+
+For each $j$ choose a lift $b'_j$ over $b_j$ carrying a positive fraction:
+there are at most $[k':k]$ choices and the lifts of rational pairs are
+rational. One such pair shows $h(b'_j)=O(L_j)$ by the fixed rational
+map bound. The sequences are generic upstairs since the cover is
+generically finite and the base sequence is generic. Take the closure of
+the graph image in $\bB'\times\PP^3$. Its function field is $\Q(Y)$,
+since the old base coordinate is recovered from the new one. Its generic
+fiber is geometrically integral by regularity of $\Q(Y)/k'$.
+We relabel these data and retain the same minimal $d$.
+
+\piece{A fixed resolution.}
+Over a nonempty smooth open $B\subset\bB$ take a projective birational
+resolution
+\[
+    f:\XX\longrightarrow Y|_B,\qquad
+    D_X=(f^*H)_{\red}.
+\]
+Here $H$ is pulled back from $\PP^3$; $Y$ is not contained in it.
+By resolving the generic pair and spreading out, shrink $B$ so
+$\XX\to B$ is smooth projective with geometrically integral fibers,
+$D_X$ has relative geometric simple normal crossings, and the map on
+fibers is birational. When $d=3$ use $B\times\PP^3$ itself.
+After shrinking $B$, fix a relative closed embedding
+$\XX\hookrightarrow B\times\PP^M$. In particular $M$ is fixed before
+any fiber power is taken.
+
+Off a proper closed subfamily every point has a unique lift, so we
+discard the other points using Lemma~\ref{small}. We use all of
+$\XX\setminus D_X$, \emph{not} just the isomorphism locus, for reduction
+at finite primes.
+
+\pg{Escaping any fixed exceptional set}
+Write $X=\XX\setminus D_X$. Identify $T_j$ with its lifts in $X_{b_j}(\Q)$.
+From now on a change to the notation $T_j$ may include the harmless
+discards already made; fix $\delta>0$ such that the resulting sets still
+have $\#T_j\ge\exp(\delta L_j)$. For each fixed $m$, the relative product
+$X^m_B$ is integral.
+
+\begin{lemma}\label{escape}
+Fix $m\ge1$ and a dense open $U\subset X^m_B$ defined over $\Q$.
+If $T'_j\subset T_j$ satisfy $\#T'_j\ge\exp(\delta' L_j)$ for some
+$\delta'>0$, then $(T'_j)^m$ meets $U$ for all sufficiently large $j$.
+The subsets can be chosen differently for every $j$.
+\end{lemma}
+\begin{proof}
+For $m=1$ take the complement of $U$, close it in $\XX$, and map down
+by $f$. This is a proper closed subfamily, by projectivity and the
+dimension bound. Apply Lemma~\ref{small}.
+
+For $m>1$ project away the last factor. The image of $U$ is a nonempty
+open by smoothness. By induction choose an $(m-1)$-tuple of the given
+points in this image. Suppose there are infinitely many failures to
+complete it. Enlarge the parameter by this chosen tuple, compactify,
+pass to the failures and make the new parameter sequence generic on its
+closure as in Section~3. Its height is $O_m(L_j)$: the lifts are taken
+by a fixed birational chart. The resulting generic parameter still lies
+in the projected open.
+
+Over this new base the forbidden last points are the complement of the
+nonempty open fiber of $U$. They have dimension at most $d-1$ because
+the last factor is geometrically integral. Closing them in the relative
+projective resolution preserves that generic dimension bound. Project
+down to $\PP^3$ together with the enlarged parameter. The resulting
+family contains all of $T'_j$ on the subsequence, contradicting
+Lemma~\ref{small}.
+\end{proof}
+
+\noindent The same argument applies to an open in the complement of a
+diagonal. In particular it handles an exceptional hypersurface involving
+\emph{all} the factors, not necessarily a product of exceptional sets
+in individual factors. The dimension minimized in Section~3 was the
+fiber dimension, not the dimension of the enlarged parameter space.
+
+\pg{What the local obstruction says about surfaces}
+Let $k_0=\Q_\ell$ and let $K/k_0$ be the quadratic extension of
+Theorem~\ref{uniform}. We first record a geometric criterion.
+Log Kodaira dimensions are geometric: for a smooth compactification $Z$
+with reduced simple normal-crossings boundary $E$ we write
+$\bK(Z\setminus E)=\kappa(Z,K_Z+E)$ after algebraic closure.
+
+\begin{lemma}\label{surface}
+Let $Z/k_0$ be a smooth geometrically integral projective surface with a
+$k_0$-point, and $E$ a nonempty reduced geometric simple normal-crossings
+divisor. Suppose $E(K)=\varnothing$ and its support is that of an effective
+big and nef divisor. Then $\bK(Z\setminus E)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Work geometrically unless a field is specified. The divisor $E$ is
+connected. Otherwise split the effective big and nef divisor into two
+nonzero disjoint parts. Each has nonnegative self-intersection by nefness,
+and at least one has positive self-intersection. The Hodge index theorem
+then makes the other numerically trivial or of negative square, both
+impossible.
+
+Set $q=h^1(Z,\OO_Z)$. If $q=0$, adjunction gives
+\[
+          0\longrightarrow\omega_Z\longrightarrow\omega_Z(E)
+                    \longrightarrow\omega_E\longrightarrow0 .
+\]
+The map on global sections onto $H^0(E,\omega_E)$ is surjective, since
+$h^1(Z,\omega_Z)=q$ by duality. Unless the desired conclusion already
+holds, $h^1(E,\OO_E)=h^0(E,\omega_E)=0$. The normalization sequence
+for a connected nodal curve shows that every geometric component has
+genus zero and the dual graph is a tree: the arithmetic genus is the sum
+of the component genera and the first Betti number of the graph.
+
+The center of a finite tree is a vertex or an edge, invariant under
+Galois. A fixed edge gives a $k_0$-rational node. A fixed vertex gives
+a smooth genus-zero curve over $k_0$. Such a curve is a conic, and it
+splits over $K$: its Brauer class has order dividing two and restriction
+multiplies the local invariant by two [L]. Both cases contradict
+$E(K)=\varnothing$.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\noindent The irregular case needs a separate argument: the genus of the
+boundary can now be absorbed by $q$ in the adjunction sequence.
+
+\pg{The irregular case and the generic pair}
+\begin{proof}[Proof of Lemma~\ref{surface}, continued]
+For $q>0$ use the Albanese morphism over $k_0$, based at a $k_0$-point.
+Its image has positive dimension, since it generates the Albanese variety
+of dimension $q$. If the image has dimension two, two invariant
+differentials pull back with nonzero wedge in characteristic zero.
+Thus $K_Z$ already has a geometric section.
+
+Otherwise take the Stein factorization onto a smooth projective curve
+$C/k_0$ with geometrically connected general fiber. We have $g(C)\ge1$,
+since every map from a rational curve to an abelian variety is constant.
+The general fiber meets $E$: its numerical class is nonzero, nef and
+of square zero, so it cannot be orthogonal to the big and nef divisor
+supported on $E$, by the Hodge index theorem. There cannot be exactly
+one point removed from the geometric general fiber. In that case the
+unique horizontal component has degree one, giving a section over
+$k_0$, first generically and then everywhere by properness. Evaluating
+at the image of a $k_0$-point of $Z$ gives a $k_0$-point of $E$.
+
+The general open fiber is therefore a smooth curve with at least two
+punctures, of nonnegative log Kodaira dimension. Apply logarithmic
+subadditivity in relative dimension one [F1] to $Z\setminus E\to C$.
+The base has nonnegative Kodaira dimension, proving the assertion.
+The geometric theorem over $\CC$ applies by change of algebraically
+closed field, or by descending the morphism to a finitely generated
+field of characteristic zero before embedding into $\CC$.
+\end{proof}
+
+\piece{Applying the criterion without specializing into a special locus.}
+The smooth family $\XX\to B$ has a rational point over a rational
+parameter, by our nonempty lifted sets. Thus its map on $k_0$-points
+contains an open neighborhood of this parameter by the local implicit
+function theorem. Choose a parameter there generic over $\Q$: the
+countably many proper $\Q$-closed subsets have nowhere dense intersection
+with a smooth analytic chart. Baire's theorem applies. For a point base
+use its unique parameter. This realizes the generic pair over $k_0$ with
+a $k_0$-point and boundary without $K$-points, since the boundary maps
+to $H$.
+
+For $d=2$ the pullback of $H$ is big and nef on the resolved surface.
+Apply Lemma~\ref{surface}. For $d=1$ the nonempty boundary has no
+$k_0$-point and hence at least two geometric points. For $d=3$ use
+$K_{\PP^3}+H\sim(e-4)\OO(1)$. In all cases the geometric generic open
+fiber has $\bK\ge0$.
+
+\pg{Compactification and one amplified divisor}
+Shrink $B$ again so it has log general type. Indeed, take a smooth
+projective compactification $\bB$ with simple normal-crossings boundary
+$D_B$ and add to the boundary a sufficiently ample general hypersurface,
+using Bertini. A point needs no modification. All these choices
+are made \emph{before} choosing the product length $m$.
+Genericity and the $O(L_j)$ height bound persist.
+
+For fixed $m\ge3$ put $W=X^m_B$. Take a smooth projective
+compactification $\bW$ with geometric simple normal-crossings boundary
+$D_W$. It can be chosen with maps to $\bB$ and $(\PP^3)^m$, equal to
+the given maps on $W$, and equal over $B$ to the product of the
+projective resolutions $\XX^m_B$. Take the closure of this projective
+family and resolve the boundary over $\bB\setminus B$, preserving
+the log smooth open over $B$. In particular, as sets,
+\begin{equation}\label{boundary}
+ D_W=\pi_B^{-1}(D_B)\ \cup\ \bigcup_{\nu=1}^m\pi_\nu^{-1}(H).
+\end{equation}
+
+The general fiber of $W\to B$ has nonnegative log Kodaira dimension:
+take the exterior product of a nonzero plurilog canonical section
+on the individual fiber. The nonvanishing found on the geometric
+generic pair persists on general fibers by semicontinuity. By the
+logarithmic addition formula over a base of log general type [F2],
+\[
+                        \kappa(\bW,K_{\bW}+D_W)\ge0 .
+\]
+For the projective formulation of [F2], the map to $\bB$ has connected
+fibers by Stein factorization and normality of the base, and the support
+of the pulled-back base boundary is in $D_W$.
+
+\piece{Blow up.}
+Inside $W$ blow up the small relative diagonal, of codimension
+$c=(m-1)d$. Extend this to a smooth projective model $\rho:V\to\bW$
+by blowing up the closure and resolving over $D_W$. Let $D$ be the
+reduced inverse image of $D_W$, arranged with geometric simple normal
+crossings. Let $G$ be the closure of the exceptional divisor over the
+open diagonal. Crucially $G$ is \emph{not} a boundary component. Then
+\begin{equation}\label{effective}
+                     K_V+D-(c-1)G\ \text{ is $\Q$-effective up to
+                     $\Q$-linear equivalence.}
+\end{equation}
+
+\pg{Why the boundary does not grow with \texorpdfstring{$m$}{m}}\label{sec:upper}
+\piece{Verification of \eqref{effective}.}
+Pull up a nonzero section of some $a(K_{\bW}+D_W)$. A wedge of ordinary
+differentials and $du/u$ along boundary coordinates pulls back with at
+most log poles along $D$: locally the pulled-back boundary equations
+are monomials in the new boundary parameters times units. This applies
+to tensor powers as well. At the generic point of $G$ one is just
+blowing up a smooth center of codimension $c$ away from the boundary.
+The ordinary Jacobian contributes order $c-1$, hence the pulled-up
+section vanishes there to order at least $a(c-1)$. Nonvanishing of
+global sections over an extension implies nonvanishing over $\Q$ by
+base change. Thus, outside a fixed proper closed subset,
+\[
+                    h_{K_V+D}(P)\ge(c-1)h_G(P)-O_m(1).
+\]
+
+\piece{A fixed big height.}
+Take $A$ to be the pullback of the product of the chosen very ample
+base bundle and one $\OO(1)$ from every $\PP^3$. The map to this product
+is generically one-to-one on its image by birationality on the factors,
+so $A$ is big. For a point $P$ above an off-diagonal tuple of $T_j^m$,
+\begin{equation}\label{upper}
+       h_A(P)\le (C_0+m)L_j+O_m(1), \qquad
+       \cN(D,P)\le (C_1+1)L_j+O_m(1).
+\end{equation}
+Here $C_0,C_1$ do not depend on $m$. The first estimate is additivity
+of heights and $h(b_j)\le C_0 L_j$.
+
+For the second, Section~\ref{sec:input}(iii) bounds the weight of the primes where
+$b_j$ meets $D_B$ by $C_1L_j+O(1)$. Fix models of the individual
+maps, enlarging the excluded set by finitely many primes for each fixed
+$m$. By \eqref{boundary} and its inverse image on $V$, every other
+contact requires a direction reducing into $H$. That puts the prime in
+$\Sigma_j$. Indeed, use primitive coordinates and the definition of
+$R_F$. The set-theoretic boundary equalities spread out after inverting
+finitely many primes, by finite type. All $m$ directions use the same
+$\Sigma_j$, of weight at most $L_j$. This proves \eqref{upper}.
+
+\pg{Exceptional height from a common residue}\label{sec:chart}
+Fix $m$ and write $\Delta\subset W=X^m_B$ for the small diagonal.
+On $V$, the divisor $D$ records contact with the boundary; $G$ records
+contact with $\Delta$ in the interior. We need a lower bound for $h_G$
+with an error independent of both the tuple and the prime.
+
+\piece{A fixed integral model.}
+Spread out the projective models, the maps and the open pairs over
+$R=\Z[1/N_m]$, retaining the same notation. After enlarging $N_m$,
+$\XX\to B$ is projective with the chosen closed embedding,
+$|D_X|=f^{-1}(|H|)$, and $G$ is an effective Cartier divisor on $V$.
+Over the interior we may also require
+\[
+ V\setminus D \simeq \operatorname{Bl}_{\Delta} W,\qquad
+ \mathcal I_\Delta\OO_{V\setminus D}=\OO_{V\setminus D}(-G).
+\]
+Indeed, form the blowup over $R$ first. Its Rees algebra localizes
+to that of the generic fiber. By finite presentation [S] the generic
+isomorphism over $W$, its inverse and their identities descend after
+inverting finitely many primes. For the two ideals, their sum modulo
+either one is coherent with zero generic fiber; clear denominators on
+a finite affine cover. The same argument with radical ideals preserves
+the support equalities. Thus $N_m$ is fixed before $Q$ and $p$ vary.
+
+\begin{lemma}\label{lem:contact}
+Let $Q=(q_1,\ldots,q_m)\in(W\setminus\Delta)(\Q)$ have lift $P\in V(\Q)$.
+Suppose $p\nmid N_m$ and $Q$ extends to $W(\Z_p)$ with all $q_i$
+equal modulo $p$. Then $h_G(P)\ge\log p-O_m(1)$, uniformly in $Q,p$.
+\end{lemma}
+
+\begin{proof}
+Choose a standard affine chart of $\PP^M$ containing the common
+reduction. Its defining homogeneous coordinate is a unit on each
+factor over $\Z_p$. Work on an affine neighborhood $\operatorname{Spec} C$
+of the special point in this product chart of $W$. Write $z_{ik}$
+for the $k$th affine coordinate of factor $i$. The ideal $I$ of
+$\Delta$ is generated by
+\[
+ f_{ik}=z_{ik}-z_{1k}\qquad(2\le i\le m,\ 1\le k\le M),
+\]
+since the relative immersion pulls back the ambient diagonal
+scheme-theoretically.
+
+Let $e_p=\min_{i,k}v_p(f_{ik}(Q))$, with $v_p(p)=1$ and $v_p(0)=+\infty$.
+The common reduction gives $e_p\ge1$; the generic tuple is off
+$\Delta$, so $e_p<\infty$. Choose a generator $u$ attaining the minimum.
+In the blowup chart $\operatorname{Spec} C[I/u]$ the map $C\to\Z_p$
+extends by evaluation: all ratios $f_{ik}(Q)/u(Q)$ lie in $\Z_p$.
+Generically this is the unique lift $P$, so the chart contains its
+reduction. Since $IC[I/u]=uC[I/u]$ [S], the resulting section
+$P_{\Z_p}:\operatorname{Spec}\Z_p\to V$ satisfies
+\[
+ P_{\Z_p}^*G=\operatorname{div}(u(Q))=e_p[p],\qquad
+ \lambda_{G,p}(P)=e_p\log p
+\]
+for the model metric, where $[p]$ denotes the closed point.
+Thus $P$ reduces into $G$ but not into $D$.
+All other good places contribute nonnegatively; the finitely many
+remaining places contribute at least $-O_m(1)$ in total by
+Section~\ref{sec:input}(i).
+\end{proof}
+
+\pg{Putting many directions in a single residue class}
+With the fixed single-factor embedding of Section~4, choose
+\[
+            0<\tau<\frac{\delta}{2(M+1)} .
+\]
+Now fix $m$ so large that
+\[
+             \big((m-1)d-1\big)\tau>C_1+2 .
+\]
+Finally take a positive rational $\eta$ with $\eta(C_0+m)<1/2$.
+Apply \eqref{V} with this data, and combine its exceptional set with
+the fixed zero locus excluded in Section~\ref{sec:upper}. Via the
+isomorphism away from $\Delta$ we obtain a dense open
+$U\subset W\setminus\Delta$ on which both height estimates apply.
+
+For each sufficiently large $j$ choose a prime
+\[
+                 \exp(\tau L_j)<p_j<2\exp(\tau L_j)
+\]
+avoiding $\Sigma_j$, the primes where $b_j$ meets $D_B$, and the
+fixed model exceptions, including the primes dividing $N_m$ of
+Section~\ref{sec:chart}. There are enough
+primes by the prime number theorem: the forbidden weight is $O_m(L_j)$,
+so only $O_m(1)$ primes in this interval are forbidden.
+
+Now $b_j$ extends to $B(\Z_{p_j})$. By properness of $\XX\to B$,
+each lifted point of $T_j$ extends over that same base point.
+Its image in $\PP^3$ avoids $H$ modulo $p_j$, since $p_j\notin\Sigma_j$.
+Thus its reduction avoids $D_X$, and the extension lies in $X$.
+
+Partition by \emph{the lifted residue point}, not by the image on
+the possibly singular original fiber. There are at most $2p_j^M$
+classes, by counting points of $\PP^M(\FF_{p_j})$. A largest class
+$T'_j$ therefore satisfies, for large $j$,
+\[
+ \#T'_j \ge \frac{\exp(\delta L_j)}{2p_j^M}
+       \ge 2^{-M-1}\exp((\delta-M\tau)L_j)
+       \ge \exp(\delta L_j/2),
+\]
+since $M\tau<\delta/2$.
+Lemma~\ref{escape} supplies a tuple $Q_j\in U$ from that class.
+Its factors agree modulo $p_j$ but are not all equal over $\Q$.
+For its lift $P_j$, Lemma~\ref{lem:contact} gives
+\[
+   h_G(P_j)\ge\log p_j-O_m(1)\ge\tau L_j-O_m(1).
+\]
+Combining Section~\ref{sec:upper} with \eqref{V} gives
+\[
+  \big((m-1)d-1\big)\tau L_j-O_m(1)
+  \le h_{K_V+D}(P_j)
+  \le (C_1+1+\eta(C_0+m))L_j+O_m(1).
+\]
+After division by $L_j$ and passage to the limit, the left coefficient
+is greater than $C_1+2$ while the right one is less than $C_1+3/2$.
+This contradiction proves Theorem~\ref{uniform} and hence
+Theorem~\ref{main}.\hfill$\square$
+
+\pg{Checks on the argument and on its scope}
+\piece{One set of primes, two different roles.}
+The varying set $\Sigma_j$ is \emph{not} fed to \vf\ as the set of
+excluded places. We fix the latter once. Our points have boundary
+contacts only at the primes in $\Sigma_j$ or bad for the base, up to
+fixed model exceptions. The additional prime $p_j$ is deliberately
+\emph{outside} these sets. It is used only to force high exceptional
+height. No statement uniform in a choice of models in \vf\ is required.
+
+\piece{Why a fiberwise argument would not suffice.}
+On a moving surface, constants in a statement proved separately for
+each surface could overwhelm $L_j$. We first put the surfaces into one
+family of minimal fiber dimension. We remove a fixed divisor on its
+base and pay for bad reductions of that base just once. The relative
+diagonal still has codimension growing with $m$. The exponent $\tau$
+depends on a single-factor embedding only. Repeating the parameter
+height or using a fresh resolution embedding for every factor in the
+pigeonhole step would destroy this comparison.
+
+\piece{Why the proof does not contradict the cubic example.}
+For cubes, the boundary contains the rational point $[1:-1:0]$.
+A curve meeting the boundary at only a single geometric point can have
+negative log Kodaira dimension. In fact
+\[
+    (9t^4)^3+(3t-9t^4)^3+(1-9t^3)^3=1 .
+\]
+All three summands have positive bases for $0<t<1/3$. Putting $t=j/M$
+and multiplying each base by $M^4$ gives $\gg M$ distinct ordered
+representations at $n=M^{12}$. There is no justification for simply
+discarding lower-dimensional loci in a pointwise argument.
+
+\piece{What was and was not used.}
+The local obstruction and the surface criterion are used to handle
+the last possible exceptional families. No classification of rational
+curves on the complex Fermat quartic is assumed. In particular, we do
+not assert that the complex surface has no rational curves. Nor do we
+use a count of the exceptional components in \eqref{V}. All threshold
+constants in this deduction are ineffective as presented.
+
+\pg{References and proof dependencies}
+\begin{description}[style=multiline,leftmargin=3.1em,font=\color{teal}\bfseries,itemsep=8pt]
+\item[{[V]}] OpenAI, \href{https://github.com/openai/math/blob/\oc/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+11 December 2026, Theorem A and its definition of the truncated count.
+The associated \href{https://github.com/openai/math/blob/\oc/lean/OAI/NumberTheory/Vojta/Main.lean}{Lean entry point} is
+\texttt{truncated\_height\_inequality} in the upstream library. This note
+uses only the rational-point case of the paper.
+\item[{[F1]}] O. Fujino,
+\href{https://www.math.kyoto-u.ac.jp/preprint/2015/02fujino.pdf}{\emph{Subadditivity of the logarithmic Kodaira dimension for morphisms of relative dimension one revisited}},
+Theorem 1.1 (Kawamata). Applied to an open surface mapping dominantly
+to a curve of positive genus.
+\item[{[F2]}] O. Fujino,
+\href{https://www.math.kyoto-u.ac.jp/~fujino/weak-posi11.pdf}{\emph{Notes on the weak positivity theorems}},
+Theorem 1.9 (logarithmic addition over a base of log general type).
+Applied to the compactification of the relative product, before the
+diagonal blowup.
+\item[{[L]}] J. S. Milne, \href{https://jmilne.org/math/CourseNotes/CFT.pdf}{\emph{Class Field Theory}},
+Chapter III, local invariant and restriction formula (29). A smooth form
+of $\PP^1$ is the Severi--Brauer variety of a quaternion algebra;
+splitting its class gives a rational point.
+\item[{[S]}] The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/01ZM}{Tag 01ZM}
+(finite presentation and descent),
+\href{https://stacks.math.columbia.edu/tag/081C}{Tag 081C}
+(descending properties of morphisms) and
+\href{https://stacks.math.columbia.edu/tag/01OF}{Tag 01OF}
+(affine blowup charts and the exceptional divisor).
+\item[{[H]}] M. Hindry and J. H. Silverman,
+\emph{Diophantine Geometry: An Introduction}, GTM 201, Springer, 2000,
+part B (projective heights, functoriality and local heights).
+\end{description}
+
+\piece{Comparison with other work.}
+See the \href{https://www.erdosproblems.com/322}{problem record}
+for the classical results of Mahler, Erd\H os and Chowla.
+M. Davidson and T. Wooley,
+\href{https://hexagonmath.org/2612.01182v1}{\emph{Bombieri--Lang,
+Hypothesis $K^*$, and Waring's problem}} (11 December 2026),
+give a conditional mean-value bound and a pointwise bound away
+from a hypersurface. The issue addressed here is the pointwise
+bound \emph{including} the exceptional loci for four fourth powers.
+For repulsion methods compare
+\href{https://www.math.uwaterloo.ca/~dmckinno/Papers/Vojtabm.pdf}{D. McKinnon's work on Vojta and rational points}.
+No claim of priority is made.
+
+\end{document}
